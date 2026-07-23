@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tadabbur</string>
+    <string name="title_activity_main">Tadabbur</string>
+    <string name="package_name">media.fn.tadabbur</string>
+    <string name="custom_url_scheme">media.fn.tadabbur</string>
+</resources>

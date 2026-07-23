@@ -1,0 +1,18 @@
+{
+  "appId": "media.fn.tadabbur",
+  "appName": "Tadabbur",
+  "webDir": "www",
+  "backgroundColor": "#0d2f24",
+  "android": {
+    "backgroundColor": "#0d2f24"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1400,
+      "launchAutoHide": true,
+      "backgroundColor": "#0d2f24",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false
+    }
+  }
+}
