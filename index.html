@@ -1,5 +1,13 @@
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Tadabbur — Renungan Ayat</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0d2f24" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Tadabbur" />
 <style>
 
   @font-face {
@@ -729,7 +737,6 @@
     </div>
   </div>
 
-  <script src="capacitor-bridge.js"></script>
   <script>
     const API = "https://api.alquran.cloud/v1";
     const TOTAL_AYAT = 6236;
@@ -1081,32 +1088,18 @@
       downloadCard();
     });
 
-    function isNativeApp() {
-      return !!(window.CapBridge && window.CapBridge.Capacitor && window.CapBridge.Capacitor.isNativePlatform());
-    }
-
     async function saveOrShareImage(dataUrl, filename) {
-      if (isNativeApp()) {
-        try {
-          const { Filesystem, Directory } = window.CapBridge;
-          const base64Data = dataUrl.split(",")[1];
-          await Filesystem.writeFile({
-            path: filename,
-            data: base64Data,
-            directory: Directory.Documents,
-            recursive: true
-          });
-          showToast("Tersimpan di Documents/" + filename);
-        } catch (e) {
-          showToast("Gagal menyimpan: " + (e && e.message ? e.message : "error"));
-        }
-        return;
-      }
       const link = document.createElement("a");
       link.download = filename;
       link.href = dataUrl;
       link.click();
       showToast("Gambar diunduh");
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      });
     }
 
     // Keyboard shortcuts — ignore while typing in a text field
